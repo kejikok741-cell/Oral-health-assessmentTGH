@@ -91,19 +91,19 @@
         </div>
         <div>
           <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">แบบประเมินสุขภาพช่องปากด้วยตนเอง</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500">Oral Health Self-Assessment (CAMBRA 2019 &amp; OPMD)</p>
+          <p class="text-[11px] sm:text-xs text-slate-500">Oral Health Self-Assessment (CAMBRA 2021 &amp; OPMD)</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btnOpenAdmin" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-teal-50 border border-slate-200 transition">
+        <button id="btnOpenAdmin" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-teal-50 border border-slate-200 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
           <span class="hidden sm:inline">Admin Dashboard</span>
           <span class="sm:hidden">Admin</span>
         </button>
-        <button id="btnBackToUser" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+        <button id="btnBackToUser" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
           </svg>
@@ -128,7 +128,7 @@
       <!-- Intro Banner -->
       <div class="bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 rounded-2xl p-6 sm:p-8 text-white shadow-md mb-6">
         <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium backdrop-blur-sm">CAMBRA 2019</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium backdrop-blur-sm">CAMBRA 2021</span>
           <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium backdrop-blur-sm">คัดกรองมะเร็งช่องปาก ≥ 40 ปี</span>
           <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium backdrop-blur-sm">ความรอบรู้วัยทำงาน</span>
         </div>
@@ -251,7 +251,7 @@
             <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 font-heading font-bold flex items-center justify-center text-sm shrink-0">2</span>
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900">อาการปัจจุบันและประวัติสุขภาพ (Symptoms &amp; History)</h3>
-              <p class="text-xs text-slate-500">ระบุช่วงเวลาชัดเจนเพื่อความแม่นยำตามเกณฑ์ CAMBRA 2019</p>
+              <p class="text-xs text-slate-500">ระบุช่วงเวลาชัดเจนเพื่อความแม่นยำตามเกณฑ์ CAMBRA 2021</p>
             </div>
           </div>
 
@@ -686,7 +686,7 @@
 
           <!-- 5.1 Smoking -->
           <div>
-            <p class="text-sm font-bold text-slate-800 mb-3">5.1 การสูบบุหรี่ / ยาเส้น (บุหรี่ซอง, มวนเอง, ซิการ์, ใบจาก, ยาเส้น) <span class="text-rose-500">*</span></p>
+            <p class="text-sm font-bold text-slate-800 mb-3">5.1 การสูบบุหรี่ / บุหรี่ไฟฟ้า / ยาเส้น (บุหรี่ซอง, บุหรี่ไฟฟ้า/พอต, มวนเอง, ซิการ์, ใบจาก, ยาเส้น) <span class="text-rose-500">*</span></p>
             <div class="space-y-2.5">
               <label class="choice-card block cursor-pointer">
                 <input type="radio" name="smoking" value="never" class="sr-only" required />
@@ -798,7 +798,7 @@
           <span id="formErrorText">กรุณากรอกข้อมูลให้ครบถ้วน</span>
         </div>
 
-        <!-- Submit Button -->
+        <!-- Submit Button (type="button" to prevent native page reload) -->
         <div class="pt-2 pb-8">
           <button type="button" id="btnSubmitAssessment"
             class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-heading font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
@@ -869,16 +869,21 @@
         </div>
       </div>
 
-      <!-- 3. CAMBRA 2019 CARIES RISK & PROTOCOL TABLE -->
+      <!-- 3. CAMBRA 2021 CARIES RISK & PROTOCOL TABLE -->
       <div class="print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">ระดับความเสี่ยงต่อการเกิดฟันผุ (CAMBRA 2019)</h3>
-            <p class="text-xs text-slate-500">เกณฑ์ประเมินโดยทันตแพทยสมาคมแห่งประเทศไทยฯ และ CDA CAMBRA Guide</p>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">ระดับความเสี่ยงต่อการเกิดฟันผุ (CAMBRA 2021)</h3>
+            <p class="text-xs text-slate-500">เกณฑ์ประเมินโดยทันตแพทยสมาคมแห่งประเทศไทยฯ และ CDA CAMBRA 2021 Guide</p>
           </div>
-          <span id="resCariesBadge" class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold border self-start sm:self-center">
-            Low Risk
-          </span>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <span id="resCariesBadge" class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold border">
+              Low Risk
+            </span>
+            <span id="resExtremeBadge" class="hidden inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-purple-100 text-purple-900 border border-purple-300">
+              Extreme Risk (CAMBRA 2021)
+            </span>
+          </div>
         </div>
 
         <div id="resCariesFactorsBox" class="mb-4 text-xs sm:text-sm rounded-xl p-3.5 bg-slate-50 border border-slate-200 text-slate-700"></div>
@@ -939,13 +944,13 @@
 
       <!-- 6. ACTION BUTTONS -->
       <div class="no-print flex flex-col sm:flex-row gap-3 pb-8">
-        <button id="btnPrintResult" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-heading font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+        <button id="btnPrintResult" type="button" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-heading font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
           <span>พิมพ์ / บันทึกผลเป็น PDF</span>
         </button>
-        <button id="btnRetake" class="flex-1 py-3.5 px-5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+        <button id="btnRetake" type="button" class="flex-1 py-3.5 px-5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-semibold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -972,19 +977,19 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ระบบจัดเก็บ วิเคราะห์ และส่งออกข้อมูลการประเมินสุขภาพช่องปาก (LocalStorage + Google Sheets)</p>
           </div>
           <div class="no-print flex flex-wrap items-center gap-2">
-            <button id="btnSyncCloud" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <button id="btnSyncCloud" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
               </svg>
               <span>ซิงก์ข้อมูลจาก Google Sheets</span>
             </button>
-            <button id="btnPrintAdmin" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <button id="btnPrintAdmin" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
               </svg>
               <span>พิมพ์รายงาน PDF</span>
             </button>
-            <button id="btnAdminLogout" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
+            <button id="btnAdminLogout" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
               <span>ออกจากระบบ</span>
             </button>
           </div>
@@ -1003,7 +1008,7 @@
             </div>
 
             <!-- Export Excel (.xlsx) -->
-            <button id="btnExportExcel" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
@@ -1011,7 +1016,7 @@
             </button>
 
             <!-- Export CSV (.csv) -->
-            <button id="btnExportCsv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
               </svg>
@@ -1019,27 +1024,114 @@
             </button>
 
             <!-- Backup JSON -->
-            <button id="btnExportJson" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition">
+            <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold transition">
               <span>Backup JSON</span>
             </button>
 
             <!-- Restore / Merge JSON -->
-            <button id="btnImportJson" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
+            <button id="btnImportJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
               <span>Import JSON</span>
             </button>
             <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnClearSamples" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+            <button id="btnClearSamples" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
               <span>ล้างเฉพาะข้อมูลตัวอย่าง</span>
             </button>
-            <button id="btnClearData" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+            <button id="btnClearData" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
               <span>ล้างข้อมูลทั้งหมด</span>
             </button>
           </div>
         </div>
       </div>
+
+      <!-- Collapsible Guide: คู่มือเกณฑ์การให้คะแนนและคำอธิบาย Rank (S–D) -->
+      <details class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden group">
+        <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer list-none hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.747 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">คู่มือเกณฑ์การให้คะแนนและคำอธิบาย Rank (S–D)</h3>
+              <p class="text-xs text-slate-500">คลิกเพื่อเปิดดูตารางเกณฑ์ Triage, น้ำหนักการหักคะแนน และแนวทาง Clinical Calibration</p>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+
+        <div class="border-t border-slate-200 p-5 space-y-5 bg-slate-50/50">
+          <!-- Rank Table -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2.5">1. ตารางคำอธิบาย Rank สุขภาพช่องปากและแนวทางการจัดการ (Triage)</h4>
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-heading">
+                    <th class="py-2.5 px-3 border-b border-slate-200">Rank</th>
+                    <th class="py-2.5 px-3 border-b border-slate-200">ช่วงคะแนน</th>
+                    <th class="py-2.5 px-3 border-b border-slate-200">ความหมายทางคลินิก</th>
+                    <th class="py-2.5 px-3 border-b border-slate-200">แนวทางการจัดการ (Triage)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-lg font-bold bg-emerald-50 text-emerald-700 border border-emerald-300">Rank S</span></td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">90 – 100</td>
+                    <td class="py-2.5 px-3 text-slate-700">สุขภาพช่องปากดีเยี่ยม (ความเสี่ยงต่ำมาก)</td>
+                    <td class="py-2.5 px-3 text-slate-600">Routine Recall ทุก 12 เดือน คงพฤติกรรม 2-2-2 และไหมขัดฟัน</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-lg font-bold bg-teal-50 text-teal-700 border border-teal-300">Rank A</span></td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">75 – 89</td>
+                    <td class="py-2.5 px-3 text-slate-700">สุขภาพช่องปากดี</td>
+                    <td class="py-2.5 px-3 text-slate-600">Recall ทุก 12 เดือน ปรับพฤติกรรมจุดเล็กน้อยเพิ่มเติม</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-lg font-bold bg-amber-50 text-amber-700 border border-amber-300">Rank B</span></td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">60 – 74</td>
+                    <td class="py-2.5 px-3 text-slate-700">ความเสี่ยงปานกลาง (มักตรงกับ CAMBRA Moderate)</td>
+                    <td class="py-2.5 px-3 text-slate-600">Recall ทุก 6 เดือน + ปรับพฤติกรรมการกินและใช้ฟลูออไรด์เสริม</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-lg font-bold bg-orange-50 text-orange-700 border border-orange-300">Rank C</span></td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">45 – 59</td>
+                    <td class="py-2.5 px-3 text-slate-700">ความเสี่ยงสูง (มักตรงกับ CAMBRA High หรือมีอาการ)</td>
+                    <td class="py-2.5 px-3 text-slate-600">Recall ทุก 3 เดือน + Preventive Intervention เชิงรุกและนัดรักษา</td>
+                  </tr>
+                  <tr class="bg-rose-50/40">
+                    <td class="py-2.5 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-300">Rank D</span></td>
+                    <td class="py-2.5 px-3 font-semibold text-rose-700 whitespace-nowrap">&lt; 45 หรือติด Red Flag</td>
+                    <td class="py-2.5 px-3 text-rose-900 font-medium">ความเสี่ยงสูงมาก / เร่งด่วน</td>
+                    <td class="py-2.5 px-3 text-rose-800"><strong>Hard Override:</strong> หากเข้าเกณฑ์ Red Flag (OPMD) บังคับเป็น Rank D ทันที เพื่อส่งต่อตรวจช่องปากโดยด่วน</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Deduction Weights -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2">2. น้ำหนักการหักคะแนน (Subtractive Scoring เริ่มต้นที่ 100 คะแนน)</h4>
+            <ul class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+              <li><strong>ความเสี่ยงหลัก:</strong> CAMBRA High (<span class="font-semibold text-rose-600">-28</span>), CAMBRA Moderate (<span class="font-semibold text-orange-600">-14</span>), Red Flag มะเร็งช่องปาก (<span class="font-semibold text-rose-700">-25 และ Hard Override เป็น Rank D</span>)</li>
+              <li><strong>อาการช่วง 2 สัปดาห์ที่ผ่านมา:</strong> ปวดฟัน/ปวดกลางคืน (-8), ฟันโยก/เคี้ยวเจ็บ (-8), เลือดออกตามไรฟัน (-6), เสียวฟัน (-4), กลิ่นปากเรื้อรัง (-3)</li>
+              <li><strong>พฤติกรรมดูแลช่องปาก:</strong> แปรงไม่สม่ำเสมอ (-10) / วันละ 1 ครั้ง (-6), แปรง &lt; 1 นาที (-6) / 1 นาที (-3), ไม่ใช้ไหมขัดฟัน (-6) / บางครั้ง (-3), ไม่เคยตรวจฟันใน 1 ปี (-6) / เฉพาะเมื่อมีอาการ (-3)</li>
+              <li><strong>พฤติกรรมการกิน:</strong> จิบเครื่องดื่มหวานทุกวัน (-6) / บางวัน (-3), ไม่ค่อยดื่มน้ำเปล่าหลังมื้ออาหาร/ของหวาน (-3)</li>
+            </ul>
+          </div>
+
+          <!-- Clinical Calibration Note -->
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 text-xs sm:text-sm text-sky-950">
+            <strong class="text-sky-900">หมายเหตุการสอบเทียบทางคลินิก (Clinical Calibration):</strong> เมื่อเก็บข้อมูลได้ครบ 30–50 เคส แนะนำให้นำผล Rank ไปเปรียบเทียบกับผลตรวจช่องปากจริง (เช่น ค่า DMFT และ CPI) เพื่อประเมินความเหมาะสมของจุดตัดคะแนน (75 / 60 / 45) ให้สอดคล้องกับบริบทพื้นที่
+          </div>
+        </div>
+      </details>
 
       <!-- 4 KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1068,7 +1160,7 @@
       <!-- 2 Chart.js Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4">สัดส่วนระดับความเสี่ยงฟันผุ (CAMBRA 2019)</h3>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4">สัดส่วนระดับความเสี่ยงฟันผุ (CAMBRA 2021)</h3>
           <div class="relative h-64">
             <canvas id="chartCaries"></canvas>
           </div>
@@ -1124,7 +1216,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
     <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-400">
-      อ้างอิงเกณฑ์ทางคลินิก: CAMBRA 2019 (ทันตแพทยสมาคมแห่งประเทศไทยฯ), แบบคัดกรองรอยโรคเสี่ยงมะเร็งช่องปาก (อายุ ≥ 40 ปี) และแบบประเมินความรอบรู้ด้านสุขภาพช่องปากวัยทำงาน
+      อ้างอิงเกณฑ์ทางคลินิก: CAMBRA 2021 (CDA &amp; ทันตแพทยสมาคมแห่งประเทศไทยฯ), แบบคัดกรองรอยโรคเสี่ยงมะเร็งช่องปาก (อายุ ≥ 40 ปี) และแบบประเมินความรอบรู้ด้านสุขภาพช่องปากวัยทำงาน
     </div>
   </footer>
 
@@ -1135,7 +1227,7 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-slate-900">เข้าสู่ระบบผู้ดูแล (Admin)</h3>
-        <button id="btnCloseLogin" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
+        <button id="btnCloseLogin" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -1167,7 +1259,7 @@
           <h3 class="text-base font-bold text-slate-900">รายละเอียดผลการประเมินรายเคส</h3>
           <p id="detailTime" class="text-xs text-slate-500">-</p>
         </div>
-        <button id="btnCloseDetail" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button id="btnCloseDetail" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -1175,7 +1267,7 @@
       </div>
       <div id="detailBody" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
       <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
-        <button id="btnCloseDetailFooter" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium">ปิด</button>
+        <button id="btnCloseDetailFooter" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-medium">ปิด</button>
       </div>
     </div>
   </div>
@@ -1193,8 +1285,8 @@
       <h3 class="text-lg font-bold text-slate-900 mb-1">ยืนยันการล้างข้อมูลทั้งหมด?</h3>
       <p class="text-sm text-slate-500 mb-5">ข้อมูลผลการประเมินทั้งหมดในเครื่องนี้จะถูกลบอย่างถาวร</p>
       <div class="flex gap-3">
-        <button id="btnCancelClear" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">ยกเลิก</button>
-        <button id="btnConfirmClear" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">ลบทั้งหมด</button>
+        <button id="btnCancelClear" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">ยกเลิก</button>
+        <button id="btnConfirmClear" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">ลบทั้งหมด</button>
       </div>
     </div>
   </div>
@@ -1219,8 +1311,29 @@
       const btnOpenAdmin = document.getElementById('btnOpenAdmin');
       const btnBackToUser = document.getElementById('btnBackToUser');
       const form = document.getElementById('assessmentForm');
+      const btnSubmitAssessment = document.getElementById('btnSubmitAssessment');
       const ageInput = document.getElementById('age');
       const ageScreeningHint = document.getElementById('ageScreeningHint');
+
+      // Thai Human-Readable Mappers for Excel & CSV Exports
+      const SYMPTOM_LABELS = {
+        sensitivity: 'เสียวฟัน',
+        toothache: 'ปวดฟัน/ปวดกลางคืน',
+        bleeding_gums: 'เลือดออกตามไรฟัน/เหงือกบวม',
+        bad_breath: 'กลิ่นปากเรื้อรัง',
+        loose_teeth: 'ฟันโยก/เคี้ยวเจ็บ',
+        chronic_ulcer: 'แผลเรื้อรัง/ฝ้าขาว-แดง (>2 สัปดาห์)',
+        none: 'ไม่มีอาการ',
+      };
+      const HISTORY_LABELS = {
+        braces_or_denture: 'กำลังจัดฟัน/ใส่ฟันเทียม',
+        dry_mouth_meds: 'ปากแห้ง/ทานยาทำให้ปากแห้ง',
+        physical_limit: 'ข้อจำกัดทางร่างกาย',
+        chemo_radiation: 'เคมีบำบัด/ฉายรังสีศีรษะ-คอ',
+        caries_3yrs: 'ฟันผุ/ถอนจากฟันผุใน 3 ปี',
+        eating_disorder: 'กรดไหลย้อน/กินผิดปกติ',
+        none: 'ไม่มีประวัติเสี่ยง',
+      };
 
       // =========================================================
       // TOAST NOTIFICATION
@@ -1273,9 +1386,10 @@
             betel: 'never',
             looseDenture: 'yes',
             cariesRisk: 'High',
+            extremeRisk: true,
             cancerFlag: true,
             cancerReasons: [
-              'อายุ 56 ปี (≥ 40 ปี) ร่วมกับปัจจัยเสี่ยงหลัก: สูบบุหรี่/ยาเส้น, ดื่มแอลกอฮอล์เป็นประจำ, ใส่ฟันเทียมหลวม/กดเจ็บ',
+              'อายุ 56 ปี (≥ 40 ปี) ร่วมกับปัจจัยเสี่ยงหลัก: สูบบุหรี่/บุหรี่ไฟฟ้า/ยาเส้น, ดื่มแอลกอฮอล์เป็นประจำ, ใส่ฟันเทียมหลวม/กดเจ็บ',
               'พบแผลเรื้อรัง ฝ้าขาว/แดง หรือก้อนในช่องปากนานเกิน 2 สัปดาห์',
             ],
             score: 20,
@@ -1304,6 +1418,7 @@
             betel: 'never',
             looseDenture: 'no',
             cariesRisk: 'Moderate',
+            extremeRisk: false,
             cancerFlag: false,
             cancerReasons: [],
             score: 70,
@@ -1332,6 +1447,7 @@
             betel: 'never',
             looseDenture: 'no',
             cariesRisk: 'Low',
+            extremeRisk: false,
             cancerFlag: false,
             cancerReasons: [],
             score: 100,
@@ -1363,7 +1479,7 @@
         const histText = (r.history || []).map((h) => HISTORY_LABELS[h] || h).join(', ');
         const hygieneText = `แปรง:${r.brushFreq} | นาน:${r.brushDuration} | F-2x:${r.fluoride2x} | ซอกฟัน:${r.interdental} | ทานดึก:${r.eatAfterBrush} | ตรวจฟัน:${r.checkup}`;
         const dietText = `ขนม>2x:${r.snackOver2} | จิบหวาน:${r.sipSweet} | น้ำเปล่า:${r.drinkWater}`;
-        const riskFactorsText = `บุหรี่:${r.smoking} | แอลกอฮอล์:${r.alcohol} | หมาก:${r.betel} | ฟันเทียมหลวม:${r.looseDenture}`;
+        const riskFactorsText = `บุหรี่/บุหรี่ไฟฟ้า:${r.smoking} | แอลกอฮอล์:${r.alcohol} | หมาก:${r.betel} | ฟันเทียมหลวม:${r.looseDenture}`;
 
         return {
           id: r.id,
@@ -1459,6 +1575,7 @@
                 score: Number(row.score) || 0,
                 rank: row.rank || 'B',
                 cariesRisk: row.cambraRisk || 'Low',
+                extremeRisk: false,
                 cancerFlag: row.redFlag === 'YES' || row.redFlag === true,
                 cancerReasons: [],
               };
@@ -1576,7 +1693,7 @@
       // CLINICAL EVALUATION ENGINE
       // =========================================================
       function evaluateForm(data) {
-        // 1. CAMBRA 2019 Caries Risk
+        // 1. CAMBRA 2021 Caries Risk
         const highFactors = [];
         const modFactors = [];
 
@@ -1596,9 +1713,14 @@
         if (highFactors.length > 0) cariesRisk = 'High';
         else if (modFactors.length > 0) cariesRisk = 'Moderate';
 
+        // CAMBRA 2021 Extreme Risk flag (High Risk + Severe Hyposalivation / Radiation)
+        const extremeRisk =
+          cariesRisk === 'High' &&
+          (data.history.includes('dry_mouth_meds') || data.history.includes('chemo_radiation'));
+
         // 2. Oral Cancer Screening Red Flag
         const cancerRiskFactors = [];
-        if (data.smoking !== 'never') cancerRiskFactors.push('สูบบุหรี่/ยาเส้น (≥ 1 ครั้ง/สัปดาห์)');
+        if (data.smoking !== 'never') cancerRiskFactors.push('สูบบุหรี่/บุหรี่ไฟฟ้า/ยาเส้น (≥ 1 ครั้ง/สัปดาห์)');
         if (data.alcohol === 'regular') cancerRiskFactors.push('ดื่มแอลกอฮอล์เป็นประจำ (≥ 1 ครั้ง/สัปดาห์)');
         if (data.betel !== 'never') cancerRiskFactors.push('เคี้ยวหมาก/ยาเส้น (≥ 1 ครั้ง/สัปดาห์)');
         if (data.looseDenture === 'yes') cancerRiskFactors.push('ใส่ฟันเทียมหลวม/ไม่พอดี/กดเจ็บ');
@@ -1653,7 +1775,7 @@
             severity: 'urgent',
             title: 'เข้ารับการตรวจคัดกรองเนื้อเยื่อช่องปากโดยด่วน',
             action: 'นัดพบทันตแพทย์ แพทย์ หรือทันตาภิบาลเพื่อตรวจคัดกรองรอยโรคในช่องปากทันที โดยสามารถใช้สิทธิการรักษาหลักของท่านได้',
-            reason: 'ปัจจัยเสี่ยงสะสม (อายุ ≥ 40 ปี ร่วมกับบุหรี่/แอลกอฮอล์/หมาก/ฟันเทียมหลวม) หรือแผลที่เรื้อรังเกิน 2 สัปดาห์ อาจเป็นสัญญาณของรอยโรคก่อนมะเร็ง (OPMD) ซึ่งการตรวจพบเร็วทำให้รักษาหายขาดได้',
+            reason: 'ปัจจัยเสี่ยงสะสม (อายุ ≥ 40 ปี ร่วมกับบุหรี่/บุหรี่ไฟฟ้า/แอลกอฮอล์/หมาก/ฟันเทียมหลวม) หรือแผลที่เรื้อรังเกิน 2 สัปดาห์ อาจเป็นสัญญาณของรอยโรคก่อนมะเร็ง (OPMD) ซึ่งการตรวจพบเร็วทำให้รักษาหายขาดได้',
             trivia: 'กฎ 14 วันของแผลในช่องปาก: แผลร้อนในทั่วไปจะค่อย ๆ หายได้เองภายใน 7–14 วัน หากพบแผลหรือฝ้าขาว/แดงอยู่นานเกิน 2 สัปดาห์ (แม้จะไม่เจ็บก็ตาม) ควรให้ทันตแพทย์ตรวจทันที',
           });
         }
@@ -1731,9 +1853,9 @@
         if (data.smoking === 'current' || data.betel === 'current') {
           cards.push({
             severity: 'high',
-            title: 'วางแผนลด ละ เลิกบุหรี่ ยาเส้น และหมากพลู',
+            title: 'วางแผนลด ละ เลิกบุหรี่ บุหรี่ไฟฟ้า ยาเส้น และหมากพลู',
             action: 'ปรึกษาคลินิกเลิกบุหรี่ใกล้บ้าน หรือโทรสายด่วนเลิกบุหรี่แห่งชาติ 1600 ฟรี เพื่อรับคำแนะนำและตัวช่วยในการเลิกอย่างปลอดภัย',
-            reason: 'สารนิโคตินและสารก่อมะเร็งในบุหรี่และหมากทำให้หลอดเลือดที่เหงือกหดตัว เพิ่มความเสี่ยงโรคปริทันต์รุนแรง สูญเสียฟัน และมะเร็งช่องปาก',
+            reason: 'สารนิโคติน ไอระเหยจากบุหรี่ไฟฟ้า และสารก่อมะเร็งในบุหรี่/ยาเส้น/หมากทำให้หลอดเลือดที่เหงือกหดตัว เพิ่มความเสี่ยงโรคปริทันต์รุนแรง สูญเสียฟัน และมะเร็งช่องปาก',
             trivia: 'ข้อดีหลังเลิกบุหรี่: เพียง 2–4 สัปดาห์หลังหยุดสูบ การไหลเวียนเลือดบริเวณเหงือกจะเริ่มฟื้นตัว และความเสี่ยงมะเร็งช่องปากจะลดลงครึ่งหนึ่งภายใน 5–10 ปี',
           });
         }
@@ -1753,6 +1875,7 @@
           id: 'rec-' + Date.now(),
           timestamp: new Date().toISOString(),
           cariesRisk,
+          extremeRisk,
           highFactors,
           modFactors,
           cancerFlag,
@@ -1794,14 +1917,14 @@
         document.getElementById('resScore').textContent = res.score;
         document.getElementById('resMeta').textContent = `${res.gender} อายุ ${res.age} ปี | ${res.healthRight}`;
 
-        // 3. CAMBRA 2019 Protocol Table
+        // 3. CAMBRA 2021 Protocol Table
         const cambraConfig = {
           High: {
             badge: 'bg-rose-100 text-rose-800 border-rose-300',
             label: 'ความเสี่ยงสูง (High Caries Risk)',
             recall: 'ทุก 3 เดือน (ติดตามอาการและประเมินรอยโรคอย่างใกล้ชิด)',
             bitewing: 'ทุก 6 เดือน (จนกว่าจะไม่พบรอยโรคฟันผุใหม่)',
-            fluoride: 'ยาสีฟัน 1,000–1,500 ppm วันละ 2 ครั้ง + น้ำยาบ้วนปาก 0.05% NaF ก่อนนอนทุกวัน + เคลือบ Fluoride Varnish ทุก 4–6 เดือน + พิจารณาน้ำยาบ้วนปาก 0.12% CHX (วันละ 1 ครั้ง 1 สัปดาห์/เดือน ห่างจากฟลูออไรด์อย่างน้อย 1 ชม.)',
+            fluoride: 'ยาสีฟันฟลูออไรด์ 1,500–5,000 ppm วันละ 2 ครั้ง + น้ำยาบ้วนปาก 0.05% NaF ก่อนนอนทุกวัน + เคลือบ Fluoride Varnish ทุก 3–6 เดือน / พิจารณา SDF 38% ในรอยผุที่เหมาะสม (หมายเหตุ: 0.12% CHX พิจารณาเฉพาะรายตามดุลยพินิจทันตแพทย์)',
             diet: 'จำเป็นต้องได้รับคำปรึกษาด้านโภชนาการ (Diet Counseling) เพื่อลดความถี่น้ำตาลระหว่างมื้อ',
           },
           Moderate: {
@@ -1823,8 +1946,11 @@
         };
         const cc = cambraConfig[res.cariesRisk];
         const cariesBadge = document.getElementById('resCariesBadge');
-        cariesBadge.className = `inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold border self-start sm:self-center ${cc.badge}`;
+        cariesBadge.className = `inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold border ${cc.badge}`;
         cariesBadge.textContent = cc.label;
+
+        const extremeBadge = document.getElementById('resExtremeBadge');
+        extremeBadge.classList.toggle('hidden', !res.extremeRisk);
 
         const factorsText =
           res.cariesRisk === 'High'
@@ -1874,15 +2000,14 @@
       }
 
       // =========================================================
-      // FORM SUBMIT HANDLER
+      // FORM SUBMIT HANDLER (Click on button, wrapped in try/catch)
       // =========================================================
-      function handleAssessmentSubmit(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        const errBox = document.getElementById('formError');
-        const errText = document.getElementById('formErrorText');
-        errBox.classList.add('hidden');
-
+      function handleAssessmentSubmit() {
         try {
+          const errBox = document.getElementById('formError');
+          const errText = document.getElementById('formErrorText');
+          errBox.classList.add('hidden');
+
           const age = parseInt(ageInput.value, 10);
           const genderEl = form.querySelector('input[name="gender"]:checked');
           const healthRight = document.getElementById('healthRight').value;
@@ -1948,15 +2073,11 @@
           syncRecordToCloud(result);
         } catch (err) {
           console.error('Assessment submit error:', err);
-          errText.textContent = 'เกิดข้อผิดพลาดในการประมวลผล: ' + err.message;
-          errBox.classList.remove('hidden');
-          errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           showToast('เกิดข้อผิดพลาดในการประมวลผล: ' + err.message, 'error');
         }
       }
 
-      document.getElementById('btnSubmitAssessment').addEventListener('click', handleAssessmentSubmit);
-      form.addEventListener('submit', handleAssessmentSubmit);
+      btnSubmitAssessment.addEventListener('click', handleAssessmentSubmit);
 
       document.getElementById('btnPrintResult').addEventListener('click', () => window.print());
       document.getElementById('btnRetake').addEventListener('click', () => {
@@ -2091,58 +2212,69 @@
         });
       }
 
+      // Complete Admin Table Renderer
       function renderAdminTable(allRecords) {
         const filtered = getFilteredRecords(allRecords);
         const tbody = document.getElementById('adminTableBody');
 
-        if (filtered.length === 0) {
+        if (!filtered.length) {
           tbody.innerHTML = `
             <tr>
               <td colspan="7" class="py-10 px-4 text-center text-slate-400">
-                ไม่พบข้อมูลผู้ประเมินที่ตรงกับเงื่อนไขการค้นหา
+                ไม่พบข้อมูลผลการประเมินที่ตรงกับเงื่อนไข
               </td>
             </tr>
           `;
           return;
         }
 
+        const cambraPill = {
+          High: 'bg-rose-100 text-rose-800 border-rose-200',
+          Moderate: 'bg-orange-100 text-orange-800 border-orange-200',
+          Low: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        };
+        const rankPill = {
+          S: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          A: 'bg-teal-50 text-teal-700 border-teal-200',
+          B: 'bg-amber-50 text-amber-700 border-amber-200',
+          C: 'bg-orange-50 text-orange-700 border-orange-200',
+          D: 'bg-rose-50 text-rose-700 border-rose-200',
+        };
+
         tbody.innerHTML = filtered
           .map((r) => {
-            const dateStr = new Date(r.timestamp).toLocaleString('th-TH', {
+            const dt = new Date(r.timestamp).toLocaleString('th-TH', {
               dateStyle: 'short',
               timeStyle: 'short',
             });
-
-            const cambraBadge =
-              r.cariesRisk === 'High'
-                ? 'bg-rose-100 text-rose-800 border-rose-200'
-                : r.cariesRisk === 'Moderate'
-                ? 'bg-orange-100 text-orange-800 border-orange-200'
-                : 'bg-emerald-100 text-emerald-800 border-emerald-200';
-
-            const redFlagBadge = r.cancerFlag
-              ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">YES</span>'
-              : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">ปกติ</span>';
+            const cClass = cambraPill[r.cariesRisk] || 'bg-slate-100 text-slate-700 border-slate-200';
+            const rClass = rankPill[r.rank] || 'bg-slate-100 text-slate-700 border-slate-200';
+            const rfBadge = r.cancerFlag
+              ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">Red Flag</span>'
+              : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">ปกติ</span>';
 
             return `
               <tr class="hover:bg-slate-50/80 transition">
-                <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">${dateStr}</td>
-                <td class="py-3.5 px-4 font-medium text-slate-800 whitespace-nowrap">${r.age} ปี / ${r.gender}</td>
-                <td class="py-3.5 px-4 text-slate-600">${r.healthRight}</td>
+                <td class="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">${dt}</td>
                 <td class="py-3.5 px-4 whitespace-nowrap">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${cambraBadge}">
-                    ${r.cariesRisk}
-                  </span>
+                  <div class="font-semibold text-slate-800">${r.age} ปี / ${r.gender}</div>
+                  <div class="text-xs text-slate-400">${r.occupation || '-'}</div>
                 </td>
-                <td class="py-3.5 px-4 whitespace-nowrap">${redFlagBadge}</td>
-                <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">Rank ${r.rank} <span class="text-xs font-normal text-slate-500">(${r.score})</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-700 whitespace-nowrap">${r.healthRight || '-'}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cClass}">${r.cariesRisk}</span>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">${rfBadge}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold border ${rClass}">Rank ${r.rank} (${r.score})</span>
+                </td>
                 <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
                   <button type="button" data-action="detail" data-id="${r.id}"
-                    class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold border border-teal-200 transition">
+                    class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold transition">
                     ดูรายละเอียด
                   </button>
                   <button type="button" data-action="delete" data-id="${r.id}"
-                    class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition">
+                    class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
                     ลบ
                   </button>
                 </td>
@@ -2152,20 +2284,21 @@
           .join('');
       }
 
-      // Event Delegation for Admin Table Action Buttons
+      // Event Delegation for Table Action Buttons
       document.getElementById('adminTableBody').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
-        const action = btn.getAttribute('data-action');
         const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
         if (action === 'detail') openDetailModal(id);
         else if (action === 'delete') deleteRecordById(id);
       });
 
-      // Bind Search & Filter Controls
+      // Search & Filter Listeners
       ['adminSearch', 'filterCaries', 'filterCancerOnly'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', () => renderAdminTable(getRecords()));
-        document.getElementById(id).addEventListener('change', () => renderAdminTable(getRecords()));
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => renderAdminTable(getRecords()));
+        el.addEventListener('change', () => renderAdminTable(getRecords()));
       });
 
       // Helper: Get Filtered Records based on current search & filters
@@ -2190,26 +2323,6 @@
         return scope === 'filtered' ? getFilteredRecords() : getRecords();
       }
 
-      // Thai Human-Readable Mappers for Excel & CSV Exports
-      const SYMPTOM_LABELS = {
-        sensitivity: 'เสียวฟัน',
-        toothache: 'ปวดฟัน/ปวดกลางคืน',
-        bleeding_gums: 'เลือดออกตามไรฟัน/เหงือกบวม',
-        bad_breath: 'กลิ่นปากเรื้อรัง',
-        loose_teeth: 'ฟันโยก/เคี้ยวเจ็บ',
-        chronic_ulcer: 'แผลเรื้อรัง/ฝ้าขาว-แดง (>2 สัปดาห์)',
-        none: 'ไม่มีอาการ',
-      };
-      const HISTORY_LABELS = {
-        braces_or_denture: 'กำลังจัดฟัน/ใส่ฟันเทียม',
-        dry_mouth_meds: 'ปากแห้ง/ทานยาทำให้ปากแห้ง',
-        physical_limit: 'ข้อจำกัดทางร่างกาย',
-        chemo_radiation: 'เคมีบำบัด/ฉายรังสีศีรษะ-คอ',
-        caries_3yrs: 'ฟันผุ/ถอนจากฟันผุใน 3 ปี',
-        eating_disorder: 'กรดไหลย้อน/กินผิดปกติ',
-        none: 'ไม่มีประวัติเสี่ยง',
-      };
-
       function mapRowForExport(r) {
         const symText = (r.symptoms || []).map((s) => SYMPTOM_LABELS[s] || s).join(', ');
         const histText = (r.history || []).map((h) => HISTORY_LABELS[h] || h).join(', ');
@@ -2230,7 +2343,7 @@
           'ขนม/หวาน >2 ครั้ง/วัน': r.snackOver2 === 'yes' ? 'ใช่' : 'ไม่ใช่',
           'จิบเครื่องดื่มหวาน': r.sipSweet,
           'ดื่มน้ำเปล่าหลังมื้อ': r.drinkWater,
-          'สูบบุหรี่/ยาเส้น': r.smoking,
+          'สูบบุหรี่/บุหรี่ไฟฟ้า/ยาเส้น': r.smoking,
           'ดื่มแอลกอฮอล์': r.alcohol,
           'เคี้ยวหมาก/ยาเส้น': r.betel,
           'ฟันเทียมหลวม/กดเจ็บ': r.looseDenture === 'yes' ? 'ใช่' : 'ไม่ใช่',
@@ -2255,12 +2368,12 @@
             <div><span class="text-xs text-slate-500 block">ผลประเมินรวม</span><strong>Rank ${rec.rank} (${rec.score}/100)</strong></div>
           </div>
           <div>
-            <p class="font-semibold text-slate-800 mb-1">ความเสี่ยงฟันผุ (CAMBRA 2019): <span class="text-teal-700">${rec.cariesRisk}</span></p>
+            <p class="font-semibold text-slate-800 mb-1">ความเสี่ยงฟันผุ (CAMBRA 2021): <span class="text-teal-700">${rec.cariesRisk}${rec.extremeRisk ? ' (Extreme Risk)' : ''}</span></p>
             <p class="text-xs text-slate-600">ใช้ยาสีฟันฟลูออไรด์ 2x/วัน: ${rec.fluoride2x === 'yes' ? 'ใช่' : 'ไม่ใช่'} | ขนม/หวาน >2x/วัน: ${rec.snackOver2 === 'yes' ? 'ใช่' : 'ไม่ใช่'} | จิบน้ำหวาน: ${rec.sipSweet}</p>
           </div>
           <div>
             <p class="font-semibold text-slate-800 mb-1">คัดกรองมะเร็งช่องปาก (OPMD): ${rec.cancerFlag ? '<span class="text-rose-600">Red Flag (เข้าเกณฑ์ส่งต่อ)</span>' : '<span class="text-emerald-600">ปกติ</span>'}</p>
-            <p class="text-xs text-slate-600">สูบบุหรี่: ${rec.smoking} | แอลกอฮอล์: ${rec.alcohol} | เคี้ยวหมาก: ${rec.betel} | ฟันเทียมหลวม: ${rec.looseDenture}</p>
+            <p class="text-xs text-slate-600">สูบบุหรี่/บุหรี่ไฟฟ้า: ${rec.smoking} | แอลกอฮอล์: ${rec.alcohol} | เคี้ยวหมาก: ${rec.betel} | ฟันเทียมหลวม: ${rec.looseDenture}</p>
             ${rec.cancerReasons && rec.cancerReasons.length ? `<p class="text-xs text-rose-700 mt-1.5 bg-rose-50 p-2.5 rounded-lg border border-rose-200">${rec.cancerReasons.join('; ')}</p>` : ''}
           </div>
         `;
@@ -2324,7 +2437,7 @@
           { 'หัวข้อสรุปสถิติ': 'วันที่ส่งออกรายงาน', 'จำนวน / ค่า': new Date().toLocaleString('th-TH'), 'สัดส่วน (%)': '-' },
           { 'หัวข้อสรุปสถิติ': 'จำนวนผู้ประเมินทั้งหมด', 'จำนวน / ค่า': total, 'สัดส่วน (%)': '100%' },
           { 'หัวข้อสรุปสถิติ': 'คะแนนสุขภาพช่องปากเฉลี่ย', 'จำนวน / ค่า': avgScore, 'สัดส่วน (%)': 'เต็ม 100' },
-          { 'หัวข้อสรุปสถิติ': '--- ระดับความเสี่ยงฟันผุ (CAMBRA 2019) ---', 'จำนวน / ค่า': '', 'สัดส่วน (%)': '' },
+          { 'หัวข้อสรุปสถิติ': '--- ระดับความเสี่ยงฟันผุ (CAMBRA 2021) ---', 'จำนวน / ค่า': '', 'สัดส่วน (%)': '' },
           { 'หัวข้อสรุปสถิติ': 'CAMBRA: High Risk (ความเสี่ยงสูง)', 'จำนวน / ค่า': cHigh, 'สัดส่วน (%)': pct(cHigh) },
           { 'หัวข้อสรุปสถิติ': 'CAMBRA: Moderate Risk (ความเสี่ยงปานกลาง)', 'จำนวน / ค่า': cMod, 'สัดส่วน (%)': pct(cMod) },
           { 'หัวข้อสรุปสถิติ': 'CAMBRA: Low Risk (ความเสี่ยงต่ำ)', 'จำนวน / ค่า': cLow, 'สัดส่วน (%)': pct(cLow) },
