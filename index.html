@@ -156,7 +156,7 @@
         </div>
       </div>
 
-      <form id="assessmentForm" class="space-y-6" novalidate>
+      <form id="assessmentForm" class="space-y-6" novalidate onsubmit="return false;">
 
         <!-- ===================================================== -->
         <!-- SECTION 1: ข้อมูลส่วนบุคคล                            -->
@@ -800,7 +800,7 @@
 
         <!-- Submit Button -->
         <div class="pt-2 pb-8">
-          <button type="submit"
+          <button type="button" id="btnSubmitAssessment"
             class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-heading font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
             <span>ประมวลผลความเสี่ยงและรับคำแนะนำเชิงลึก</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1876,76 +1876,87 @@
       // =========================================================
       // FORM SUBMIT HANDLER
       // =========================================================
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+      function handleAssessmentSubmit(e) {
+        if (e && e.preventDefault) e.preventDefault();
         const errBox = document.getElementById('formError');
         const errText = document.getElementById('formErrorText');
         errBox.classList.add('hidden');
 
-        const age = parseInt(ageInput.value, 10);
-        const genderEl = form.querySelector('input[name="gender"]:checked');
-        const healthRight = document.getElementById('healthRight').value;
-        const occupation = document.getElementById('occupation').value;
-        const symptoms = Array.from(form.querySelectorAll('input[name="symptoms"]:checked')).map((el) => el.value);
-        const history = Array.from(form.querySelectorAll('input[name="history"]:checked')).map((el) => el.value);
+        try {
+          const age = parseInt(ageInput.value, 10);
+          const genderEl = form.querySelector('input[name="gender"]:checked');
+          const healthRight = document.getElementById('healthRight').value;
+          const occupation = document.getElementById('occupation').value;
+          const symptoms = Array.from(form.querySelectorAll('input[name="symptoms"]:checked')).map((el) => el.value);
+          const history = Array.from(form.querySelectorAll('input[name="history"]:checked')).map((el) => el.value);
 
-        const brushFreqEl = form.querySelector('input[name="brushFreq"]:checked');
-        const brushDurationEl = form.querySelector('input[name="brushDuration"]:checked');
-        const fluoride2xEl = form.querySelector('input[name="fluoride2x"]:checked');
-        const interdentalEl = form.querySelector('input[name="interdental"]:checked');
-        const eatAfterBrushEl = form.querySelector('input[name="eatAfterBrush"]:checked');
-        const checkupEl = form.querySelector('input[name="checkup"]:checked');
+          const brushFreqEl = form.querySelector('input[name="brushFreq"]:checked');
+          const brushDurationEl = form.querySelector('input[name="brushDuration"]:checked');
+          const fluoride2xEl = form.querySelector('input[name="fluoride2x"]:checked');
+          const interdentalEl = form.querySelector('input[name="interdental"]:checked');
+          const eatAfterBrushEl = form.querySelector('input[name="eatAfterBrush"]:checked');
+          const checkupEl = form.querySelector('input[name="checkup"]:checked');
 
-        const snackOver2El = form.querySelector('input[name="snackOver2"]:checked');
-        const sipSweetEl = form.querySelector('input[name="sipSweet"]:checked');
-        const drinkWaterEl = form.querySelector('input[name="drinkWater"]:checked');
+          const snackOver2El = form.querySelector('input[name="snackOver2"]:checked');
+          const sipSweetEl = form.querySelector('input[name="sipSweet"]:checked');
+          const drinkWaterEl = form.querySelector('input[name="drinkWater"]:checked');
 
-        const smokingEl = form.querySelector('input[name="smoking"]:checked');
-        const alcoholEl = form.querySelector('input[name="alcohol"]:checked');
-        const betelEl = form.querySelector('input[name="betel"]:checked');
-        const looseDentureEl = form.querySelector('input[name="looseDenture"]:checked');
+          const smokingEl = form.querySelector('input[name="smoking"]:checked');
+          const alcoholEl = form.querySelector('input[name="alcohol"]:checked');
+          const betelEl = form.querySelector('input[name="betel"]:checked');
+          const looseDentureEl = form.querySelector('input[name="looseDenture"]:checked');
 
-        if (
-          isNaN(age) || age < 1 || age > 120 || !genderEl || !healthRight || !occupation ||
-          symptoms.length === 0 || history.length === 0 ||
-          !brushFreqEl || !brushDurationEl || !fluoride2xEl || !interdentalEl || !eatAfterBrushEl || !checkupEl ||
-          !snackOver2El || !sipSweetEl || !drinkWaterEl ||
-          !smokingEl || !alcoholEl || !betelEl || !looseDentureEl
-        ) {
-          errText.textContent = 'กรุณากรอกข้อมูลและตอบคำถามที่มีเครื่องหมาย * ให้ครบทั้ง 5 หมวดก่อนประมวลผล';
+          if (
+            isNaN(age) || age < 1 || age > 120 || !genderEl || !healthRight || !occupation ||
+            symptoms.length === 0 || history.length === 0 ||
+            !brushFreqEl || !brushDurationEl || !fluoride2xEl || !interdentalEl || !eatAfterBrushEl || !checkupEl ||
+            !snackOver2El || !sipSweetEl || !drinkWaterEl ||
+            !smokingEl || !alcoholEl || !betelEl || !looseDentureEl
+          ) {
+            errText.textContent = 'กรุณากรอกข้อมูลและตอบคำถามที่มีเครื่องหมาย * ให้ครบทั้ง 5 หมวดก่อนประมวลผล';
+            errBox.classList.remove('hidden');
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          const payload = {
+            age,
+            gender: genderEl.value,
+            healthRight,
+            occupation,
+            symptoms,
+            history,
+            brushFreq: brushFreqEl.value,
+            brushDuration: brushDurationEl.value,
+            fluoride2x: fluoride2xEl.value,
+            interdental: interdentalEl.value,
+            eatAfterBrush: eatAfterBrushEl.value,
+            checkup: checkupEl.value,
+            snackOver2: snackOver2El.value,
+            sipSweet: sipSweetEl.value,
+            drinkWater: drinkWaterEl.value,
+            smoking: smokingEl.value,
+            alcohol: alcoholEl.value,
+            betel: betelEl.value,
+            looseDenture: looseDentureEl.value,
+          };
+
+          const result = evaluateForm(payload);
+          saveRecord(result);
+          showToast('บันทึกผลการประเมินเรียบร้อยแล้ว', 'success');
+          renderResult(result);
+          syncRecordToCloud(result);
+        } catch (err) {
+          console.error('Assessment submit error:', err);
+          errText.textContent = 'เกิดข้อผิดพลาดในการประมวลผล: ' + err.message;
           errBox.classList.remove('hidden');
           errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
+          showToast('เกิดข้อผิดพลาดในการประมวลผล: ' + err.message, 'error');
         }
+      }
 
-        const payload = {
-          age,
-          gender: genderEl.value,
-          healthRight,
-          occupation,
-          symptoms,
-          history,
-          brushFreq: brushFreqEl.value,
-          brushDuration: brushDurationEl.value,
-          fluoride2x: fluoride2xEl.value,
-          interdental: interdentalEl.value,
-          eatAfterBrush: eatAfterBrushEl.value,
-          checkup: checkupEl.value,
-          snackOver2: snackOver2El.value,
-          sipSweet: sipSweetEl.value,
-          drinkWater: drinkWaterEl.value,
-          smoking: smokingEl.value,
-          alcohol: alcoholEl.value,
-          betel: betelEl.value,
-          looseDenture: looseDentureEl.value,
-        };
-
-        const result = evaluateForm(payload);
-        saveRecord(result);
-        showToast('บันทึกผลการประเมินเรียบร้อยแล้ว', 'success');
-        renderResult(result);
-        syncRecordToCloud(result);
-      });
+      document.getElementById('btnSubmitAssessment').addEventListener('click', handleAssessmentSubmit);
+      form.addEventListener('submit', handleAssessmentSubmit);
 
       document.getElementById('btnPrintResult').addEventListener('click', () => window.print());
       document.getElementById('btnRetake').addEventListener('click', () => {
